@@ -40,8 +40,8 @@ return(
 </View> 
 
 <ButtonTray> 
-<Button icon = {<Icons.Edit/>} label='Modify' onclick={onModify}/>  
-<Button icon={<Icons.Delete/>} label='Delete' onclick={requestDelete}/> 
+<Button icon = {<Icons.Edit/>} label='Modify' onClick={onModify}/>  
+<Button icon={<Icons.Delete/>} label='Delete' onClick={requestDelete}/> 
 </ButtonTray> 
 
 </View> 
