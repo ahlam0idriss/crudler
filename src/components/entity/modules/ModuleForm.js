@@ -39,7 +39,7 @@ const [leaders, , isLeadersLoading] = useLoad(staffEndpoint);
 
 // Handlers 
 const handleChange =(feild,value) => setModule({...module, [feild]: value }); 
-const handelSubmit = () => onSubmit(module); 
+const handleSubmit = () => onSubmit(module); 
 
 // View 
 const submitLabel = originalModule ? 'Modify' :'Add'; 
@@ -50,7 +50,7 @@ const staff = leaders.map((leader)=> ({value: leader.UserID, label: `${leader.Us
 
 return ( 
 <Form 
-onSubmit={handelSubmit} 
+onSubmit={handleSubmit} 
 onCancel={onCancel} 
 submitLabel={submitLabel} 
 submitIcon={submitIcon} 

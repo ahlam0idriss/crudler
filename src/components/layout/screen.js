@@ -18,7 +18,7 @@ const Screen = ({children}) => {
 
 return ( 
 
-<View style={styles.Screen}> 
+<View style={styles.screen}> 
 
 {children} 
 

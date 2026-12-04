@@ -2,7 +2,7 @@ import { Pressable, StyleSheet,Text , View } from "react-native";
 
  
 
-export const Button = ({label,icon, onclick, styleLabel, styleButton}) => { 
+export const Button = ({label,icon, onClick, styleLabel, styleButton}) => { 
 
 //Initialisation 
 
@@ -14,7 +14,7 @@ export const Button = ({label,icon, onclick, styleLabel, styleButton}) => {
 
 return( 
 
-<Pressable onPress={onclick} style={[styles.Button,styleButton]}> 
+<Pressable onPress={onClick} style={[styles.Button,styleButton]}> 
 
 {icon ? icon :null} 
 

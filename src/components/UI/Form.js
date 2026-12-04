@@ -17,8 +17,8 @@ return (
 <ScrollView contentContainerStyle={styles.formItems}>{children}</ScrollView>
 
 <ButtonTray > 
-<Button label={submitLabel} icon={submitIcon} onclick={onSubmit}/> 
-<Button label="Cancel" icon={<Icons.Close/>} onclick={onCancel}/> 
+<Button label={submitLabel} icon={submitIcon} onClick={onSubmit}/> 
+<Button label="Cancel" icon={<Icons.Close/>} onClick={onCancel}/> 
 </ButtonTray> 
 </KeyboardAvoidingView> 
 ); 
@@ -76,14 +76,14 @@ Form.InputSelect= InputSelect;
 const styles = StyleSheet.create({ 
 
 formContainer: { 
-
+flex:1,
 gap: 10, 
 
 }, 
 
  
 
-fromItems: { 
+formItems: { 
 
 color: 'grey', 
 
