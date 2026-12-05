@@ -1,97 +1,62 @@
-import { Pressable, StyleSheet,Text , View } from "react-native"; 
+import { StyleSheet, Text, View } from "react-native";
+import Selector from "./Selector";
 
- 
+export const Button = ({ label, icon, onClick, styleLabel, styleButton }) => {
+  //Initialisation
+  //State
+  //Handelers
+  //View
 
-export const Button = ({label,icon, onClick, styleLabel, styleButton}) => { 
+  return (
+    <Selector
+    onPress={onClick} 
+    style={[ styles.Button, styleButton]} 
+    pressedStyle= {styles.pressedButton}
+    >
+      {icon ? icon : null}
+      <Text style={[styles.label, styleLabel]}>{label} </Text>
+    </Selector>
+  );
+};
 
-//Initialisation 
+export const ButtonTray = ({ children }) => {
+  //Initialisation
 
-//State 
+  //State
 
-//Handelers 
+  //Handelers
 
-//View 
+  //View
 
-return( 
+  return <View style={styles.buttonTray}>{children}</View>;
+};
 
-<Pressable onPress={onClick} style={[styles.Button,styleButton]}> 
+const styles = StyleSheet.create({
+  buttonTray: {
+    flexDirection: "row",
+    gap: 15,
+  },
+  Button: {
+    minHeight: 50,
+    borderWidth: 1,
+    borderRadius: 7,
+    borderColor: "grey",
+    backgroundColor: "white",
+    alignItems: "center",
+    justifyContent: "center",
+    padding: 3,
+    flex: 1,
+    flexDirection: "row",
+    gap: 5,
+  },
 
-{icon ? icon :null} 
+  label: {
+    fontSize: 16,
+  },
+  pressedButton:{
+    backgroundColor: 'azure',
+    elevation: 5,
+  
+  },
 
-<Text style={[styles.label,styleLabel]}>{label} </Text> 
-
-</Pressable> 
-
- 
-
-); 
-
-}; 
-
-export const ButtonTray= ({children}) => { 
-
-//Initialisation 
-
-//State 
-
-//Handelers 
-
-//View 
-
-return( 
-
-<View style={styles.buttonTray}> 
-
-{children}  
-
-</View> 
-
-); 
-
-}; 
-
- 
-
-const styles = StyleSheet.create({ 
-
-buttonTray: { 
-
-flexDirection: 'row', 
-
-gap: 15, 
-
-}, 
-
-Button: { 
-
-minHeight: 50, 
-
-borderWidth: 1, 
-
-borderRadius: 7, 
-
-borderColor: 'grey', 
-
-backgroundColor: 'white', 
-
-alignItems: 'center', 
-
-justifyContent: 'center', 
-
-padding: 3, 
-
-flex: 1, 
-
-flexDirection: 'row', 
-
-gap: 5, 
-
-}, 
-
-label: { 
-
-fontSize: 16, 
-
-}, 
-
-}); 
+});

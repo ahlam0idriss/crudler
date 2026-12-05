@@ -1,39 +1,30 @@
-import { ScrollView, StyleSheet, } from 'react-native'; 
+import { ScrollView, StyleSheet } from "react-native";
+import ModuleItem from "./ModuleItem.js";
 
-import ModuleItem from './ModuleItem.js'; 
+const ModuleList = ({ modules, onSelect }) => {
+  // Initialisations --------------------
 
- 
+  // State ------------------------------
 
-const ModuleList = ({modules, onSelect}) => { 
+  // Handlers ---------------------------
 
-// Initialisations -------------------- 
+  // View -------------------------------
 
-// State ------------------------------ 
+  return (
+    <ScrollView style={styles.container}>
+      {modules.map((module) => {
+        return (
+          <ModuleItem
+            key={module.ModuleID}
+            module={module}
+            onSelect={onSelect}
+          />
+        );
+      })}
+    </ScrollView>
+  );
+};
 
-// Handlers --------------------------- 
+const styles = StyleSheet.create({});
 
-// View ------------------------------- 
-
-return ( 
-
-<ScrollView style={styles.container}> 
-
-{modules.map((module) => { 
-
-return <ModuleItem key={module.ModuleID} module={module} onSelect={onSelect} />; 
-
-})} 
-
-</ScrollView> 
-
-); 
-
-}; 
-
- 
-
-const styles = StyleSheet.create({}); 
-
- 
-
-export default ModuleList; 
+export default ModuleList;

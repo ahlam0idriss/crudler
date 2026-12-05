@@ -1,57 +1,39 @@
-import { Pressable, StyleSheet, Text, View } from 'react-native'; 
+import { Pressable, StyleSheet, Text, View } from "react-native";
+import Selector from "../../UI/Selector";
 
-const ModuleItem = ({module, onSelect}) => { 
+const ModuleItem = ({ module, onSelect }) => {
+  // Initialisations
+  // State
+  // Handlers
+  const handleSelect = ()=> onSelect (module);
+  //View
 
-// Initialisations  
+  return (
+    <Selector  onPress={handleSelect} pressedStyle={styles.pressedItem}>
+      <View style={styles.item}>
+        <Text style={styles.text}>
+          {module.ModuleCode} {module.ModuleName}
+        </Text>
+      </View>
+    </Selector>
+  );
+};
 
-// State 
+const styles = StyleSheet.create({
+  item: {
+    paddingVertical: 15,
 
-// Handlers 
+    borderTopWidth: 1,
 
-//View  
+    borderColor: "lightgray",
+  },
 
-return( 
+  text: {
+    fontSize: 16,
+  },
+  pressedItem: {
+    backgroundColor: 'azure',
+  }
+});
 
-<Pressable onPress={ () => onSelect (module)}> 
-
-<View style={styles.item}> 
-
-<Text style={styles.text}> 
-
-{module.ModuleCode} {module.ModuleName} 
-
-</Text> 
-
-</View> 
-
-</Pressable> 
-
-);  
-
-}; 
-
- 
-
-const styles = StyleSheet.create ({ 
-
-item: { 
-
-paddingVertical: 15, 
-
-borderTopWidth: 1, 
-
-borderColor: 'lightgray', 
-
-}, 
-
-text: { 
-
-fontSize: 16, 
-
-}, 
-
-}); 
-
- 
-
-export default ModuleItem; 
+export default ModuleItem;

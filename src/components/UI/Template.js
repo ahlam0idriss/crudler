@@ -1,27 +1,15 @@
-import { Pressable, ScrollView, StyleSheet,Text, View } from "react-native"; 
+import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 
- 
+const Component = () => {};
 
-const Component = () => {} 
+//Initialisation
 
-//Initialisation 
+//State
 
-//State 
+//Handelers
 
-//Handelers 
+//View
 
-//View 
+const styles = StyleSheet.create({});
 
- 
-
- 
-
- 
-
- 
-
-const styles = StyleSheet.create({}); 
-
- 
-
-export default Component; 
+export default Component;

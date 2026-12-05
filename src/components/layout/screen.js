@@ -1,59 +1,33 @@
+import { StatusBar } from "expo-status-bar";
 
+import { StyleSheet, View } from "react-native";
 
-import { StatusBar } from 'expo-status-bar'; 
+const Screen = ({ children }) => {
+  //Initialisation
 
-import { StyleSheet,View } from 'react-native'; 
+  //State
 
- 
+  //Handlers
 
-const Screen = ({children}) => { 
+  //View
 
-//Initialisation  
+  return (
+    <View style={styles.screen}>
+      {children}
 
-//State  
+      <StatusBar style="light" />
+    </View>
+  );
+};
 
-//Handlers  
+const styles = StyleSheet.create({
+  screen: {
+    padding: 15,
 
-//View  
+    flex: 1,
 
-return ( 
+    backgroundColor: "#fff",
+  },
+});
 
-<View style={styles.screen}> 
-
-{children} 
-
-<StatusBar style="light" /> 
-
-</View> 
-
-); 
-
-} 
-
- 
-
-const styles = StyleSheet.create({ 
-
-screen: { 
-
-padding: 15, 
-
-flex: 1, 
-
-backgroundColor: '#fff', 
-
-}, 
-
-}); 
-
-export default Screen; 
-
- 
-
- 
-
- 
-
- 
-
- 
+export default Screen;

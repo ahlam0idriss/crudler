@@ -1,43 +1,31 @@
-import { StyleSheet,Text } from 'react-native';  
+import { StyleSheet, Text } from "react-native";
+import Screen from "../layout/screen.js";
+import ModuleForm from "../entity/modules/ModuleForm.js";
 
-import Screen from '../layout/screen.js'; 
+const ModuleModifyScreen = ({ navigation, route }) => {
+  //Initialisation
 
-import ModuleForm from '../entity/modules/ModuleForm.js'; 
+  const { module, onModify } = route.params;
 
- 
+  //State
 
-const ModuleModifyScreen = ({navigation,route }) => { 
+  //Handlers
 
-//Initialisation  
+  const handeleCancel = () => navigation.goBack;
 
-const {module,onModify} = route.params; 
+  //View
 
-//State  
+  return (
+    <Screen>
+      <ModuleForm
+        originalModule={module}
+        onSubmit={onModify}
+        onCancel={handeleCancel}
+      />
+    </Screen>
+  );
+};
 
-//Handlers  
+const styles = StyleSheet.create({});
 
-const handeleCancel =() => navigation.goBack; 
-
- 
-
-//View  
-
-return ( 
-
-<Screen> 
-
-<ModuleForm originalModule={module} onSubmit={onModify} onCancel={handeleCancel} /> 
-
-</Screen> 
-
-); 
-
-} 
-
- 
-
-const styles = StyleSheet.create({}); 
-
-export default ModuleModifyScreen; 
-
- 
+export default ModuleModifyScreen;

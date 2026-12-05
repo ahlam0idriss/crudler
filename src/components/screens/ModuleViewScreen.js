@@ -1,43 +1,32 @@
-import { StyleSheet, Text, View} from 'react-native'; 
+import { StyleSheet, Text, View } from "react-native";
+import Screen from "../layout/screen";
+import ModuleView from "../entity/modules/ModuleView";
 
-import Screen from '../layout/screen'; 
+const ModuleViewScreen = ({ navigation, route }) => {
+  //Initialisation
 
-import ModuleView from '../entity/modules/ModuleView'; 
+  const { module, onDelete, onModify } = route.params;
 
- 
+  //State
 
-const ModuleViewScreen = ({navigation,route}) => { 
+  //Handlers
 
-//Initialisation  
+  const gotoModifyScreen = () =>
+    navigation.replace("ModuleModifyScreen", { module, onModify });
 
-const { module,onDelete, onModify } = route.params; 
+  //View
 
- 
+  return (
+    <Screen>
+      <ModuleView
+        module={module}
+        onDelete={() => onDelete(module)}
+        onModify={gotoModifyScreen}
+      />
+    </Screen>
+  );
+};
 
-//State  
+const styles = StyleSheet.create({});
 
-//Handlers  
-
-const gotoModifyScreen =() => navigation.replace('ModuleModifyScreen',{module,onModify}); 
-
-//View  
-
-return ( 
-
-<Screen> 
-
-<ModuleView module={module} onDelete = {() => onDelete (module)} onModify={gotoModifyScreen}/> 
-
-</Screen>  
-
-); 
-
-}; 
-
- 
-
-const styles = StyleSheet.create({}); 
-
- 
-
-export default ModuleViewScreen; 
+export default ModuleViewScreen;
