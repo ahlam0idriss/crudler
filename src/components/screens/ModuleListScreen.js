@@ -1,40 +1,38 @@
-import { ActivityIndicator,Alert,StyleSheet,Text,View} from 'react-native'; 
-import useLoad from '../API/useLoad';
-import API from '../API/API';
-import Screen from '../layout/screen.js'; 
-import Icons from '../UI/Icons.js'; 
-import {Button, ButtonTray } from '../UI/Button.js'; 
-import ModuleList from '../entity/modules/ModuleList.js'; 
-import module from 'expo/src/dom/webview/RNWebView.ts';
+import { ActivityIndicator, Alert, StyleSheet, Text, View } from "react-native";
+import useLoad from "../API/useLoad";
+import API from "../API/API";
+import Screen from "../layout/screen.js";
+import Icons from "../UI/Icons.js";
+import { Button, ButtonTray } from "../UI/Button.js";
+import ModuleList from "../entity/modules/ModuleList.js";
+import module from "expo/src/dom/webview/RNWebView.ts";
 
-const ModuleListScreen = ({navigation}) => { 
-//Initialisation  
+const ModuleListScreen = ({ navigation }) => {
+  //Initialisation
 
-const modulesEndpoint ='https://softwarehub.uk/unibase/api/modules'; 
-//State  
-const [modules, isLoading, loadModules] = useLoad(modulesEndpoint);
+  const modulesEndpoint = "https://softwarehub.uk/unibase/api/modules";
+  //State
+  const [modules,setModules, isLoading, loadModules] = useLoad(modulesEndpoint);
 
-//Handlers  
-const onAdd = async (module) => {
-   const result = await API.post(modulesEndpoint,module);
-  if (result.isSuccess) {
-      loadModules(modulesEndpoint)
+  //Handlers
+  const onAdd = async (module) => {
+    const result = await API.post(modulesEndpoint, module);
+    if (result.isSuccess) {
+      loadModules(modulesEndpoint);
       navigation.goBack();
-  }
-  else
-   Alert.alert(result.message);
-}
+    } else Alert.alert(result.message);
+  };
 
-  const onModify = async (module) =>{
+  const onModify = async (module) => {
     const putEndpoint = `${modulesEndpoint}/${module.ModuleID}`;
-    const result = await API.put(putEndpoint,module);
-    if (result.isSuccess)  {
-        loadModules(modulesEndpoint);
-         navigation.navigate('ModuleViewScreen', {module,onDelete ,onModify});
-      }  else Alert.alert(result.message);
-    };
-  
-const onDelete = async (module) => {
+    const result = await API.put(putEndpoint, module);
+    if (result.isSuccess) {
+      loadModules(modulesEndpoint);
+      navigation.navigate("ModuleViewScreen", { module, onDelete, onModify });
+    } else Alert.alert(result.message);
+  };
+
+  const onDelete = async (module) => {
     const deleteEndpoint = `${modulesEndpoint}/${module.ModuleID}`;
     const result = await API.delete(deleteEndpoint, module);
     if (result.isSuccess) {
@@ -42,15 +40,19 @@ const onDelete = async (module) => {
       navigation.goBack();
     } else Alert.alert(result.message);
   };
-    
-  const gotoAddScreen = () => navigation.navigate('ModuleAddScreen', { onAdd });
+
+  const gotoAddScreen = () => navigation.navigate("ModuleAddScreen", { onAdd });
   const gotoViewScreen = (module) =>
-    navigation.navigate('ModuleViewScreen', { module, onDelete, onModify });
-//View  
-return (
+    navigation.navigate("ModuleViewScreen", { module, onDelete, onModify });
+  //View
+  return (
     <Screen>
       <ButtonTray>
-        <Button label="Add Module" icon={<Icons.Add />} onClick={gotoAddScreen} />
+        <Button
+          label="Add Module"
+          icon={<Icons.Add />}
+          onClick={gotoAddScreen}
+        />
       </ButtonTray>
       {isLoading && (
         <View style={styles.spinner}>
@@ -60,7 +62,6 @@ return (
       )}
       <ModuleList modules={modules} onSelect={gotoViewScreen} />
     </Screen>
-
   );
 };
 
@@ -68,10 +69,9 @@ const styles = StyleSheet.create({
   spinner: {
     height: 100,
     gap: 15,
-    justifyContent: 'center',
-    alignItems: 'center',
+    justifyContent: "center",
+    alignItems: "center",
   },
 });
 
-
-export default ModuleListScreen; 
+export default ModuleListScreen;

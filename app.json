@@ -1,53 +1,28 @@
-{ 
+{
+  "expo": {
+    "name": "crudler",
+    "slug": "crudler",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true
+    },
 
-"expo": { 
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#E6F4FE",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      }
+    },
 
-"name": "crudler", 
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
 
-"slug": "crudler", 
-
-"version": "1.0.0", 
-
-"orientation": "portrait", 
-
-"icon": "./assets/icon.png", 
-
-"userInterfaceStyle": "light", 
-
-"ios": { 
-
-"supportsTablet": true 
-
-}, 
-
-"android": { 
-
-"adaptiveIcon": { 
-
-"backgroundColor": "#E6F4FE", 
-
-"foregroundImage": "./assets/android-icon-foreground.png", 
-
-"backgroundImage": "./assets/android-icon-background.png", 
-
-"monochromeImage": "./assets/android-icon-monochrome.png" 
-
-} 
-
-}, 
-
-"web": { 
-
-"favicon": "./assets/favicon.png" 
-
-}, 
-
-"plugins": [ 
-
-"expo-status-bar" 
-
-] 
-
-} 
-
-} 
+    "plugins": ["expo-status-bar"]
+  }
+}

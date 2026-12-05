@@ -1,146 +1,135 @@
-import {KeyboardAvoidingView,ScrollView,StyleSheet,Text,TextInput,View} from "react-native"; 
-import {Picker} from '@react-native-picker/picker'; 
-import Icons from './Icons.js'; 
-import {Button, ButtonTray } from './Button.js'; 
-import react from "react"; 
+import {
+  KeyboardAvoidingView,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
+} from "react-native";
+import { Picker } from "@react-native-picker/picker";
+import Icons from "./Icons.js";
+import { Button, ButtonTray } from "./Button.js";
+import react from "react";
 
-const Form = ({children,onSubmit,onCancel,submitLabel, submitIcon}) => { 
+const Form = ({ children, onSubmit, onCancel, submitLabel, submitIcon }) => {
+  // Inititalisation
+  // State
+  //Handlers
+  //View
+  return (
+    <KeyboardAvoidingView style={styles.formContainer}>
+      <ScrollView contentContainerStyle={styles.formItems}>
+        {children}
+      </ScrollView>
 
-// Inititalisation  
-// State  
-//Handlers  
-//View  
-return ( 
+      <ButtonTray>
+        <Button label={submitLabel} icon={submitIcon} onClick={onSubmit} />
+        <Button label="Cancel" icon={<Icons.Close />} onClick={onCancel} />
+      </ButtonTray>
+    </KeyboardAvoidingView>
+  );
+};
+const InputText = ({ label, value, onChange }) => {
+  // Inititalisation
+  // State
+  //Handlers
+  //View
 
-<KeyboardAvoidingView style ={styles.formContainer}> 
+  return (
+    <View style={styles.item}>
+      <Text style={styles.itemLabel}>{label}</Text>
+      <TextInput
+        value={value}
+        onChangeText={onChange}
+        style={styles.itemTextInput}
+      />
+    </View>
+  );
+};
+const InputSelect = ({ label, prompt, options, value, onChange }) => {
+  // Inititalisation
+  // State
+  //Handlers
+  //View
+  return (
+    <View style={styles.item}>
+      <Text style={styles.itemLabel}>{label}</Text>
+      <Picker
+        mode="dropdown"
+        selectedValue={value}
+        onValueChange={onChange}
+        style={styles.itemPickerStyle}
+      >
+        <Picker.Item
+          value={null}
+          label={prompt}
+          style={styles.itemPickerPromptStyle}
+        />
+        {options.map((option, index) => (
+          <Picker.Item key={index} value={option.value} label={option.label} />
+        ))}
+      </Picker>
+    </View>
+  );
+};
 
-<ScrollView contentContainerStyle={styles.formItems}>{children}</ScrollView>
+//Compose Componets
 
-<ButtonTray > 
-<Button label={submitLabel} icon={submitIcon} onClick={onSubmit}/> 
-<Button label="Cancel" icon={<Icons.Close/>} onClick={onCancel}/> 
-</ButtonTray> 
-</KeyboardAvoidingView> 
-); 
-}; 
-const InputText = ({label,value,onChange}) => { 
-// Inititalisation  
-// State  
-//Handlers  
-//View  
+Form.InputText = InputText;
 
-return ( 
+Form.InputSelect = InputSelect;
 
-<View style={styles.item}> 
-<Text style={styles.itemLabel}>{label}</Text> 
-<TextInput value={value}onChangeText={onChange} style={styles.itemTextInput}/> 
-</View> 
-); 
-}; 
-const InputSelect = ({label,prompt,options,value,onChange}) => { 
-// Inititalisation  
-// State  
-//Handlers  
-//View  
-return ( 
-<View style={styles.item}> 
-  <Text style={styles.itemLabel}>{label}</Text> 
- <Picker 
-   mode="dropdown" 
-   selectedValue={value} 
-   onValueChange={onChange} 
-   style={styles.itemPickerStyle} 
-   > 
+//Styles
 
-<Picker.Item value={null} label={prompt} style={styles.itemPickerPromptStyle} /> 
-   {options.map((option,index) =>( 
-     <Picker.Item key= {index} value={option.value} label={option.label}/>
-))} 
-  </Picker> 
-</View> 
-); 
-}; 
+const styles = StyleSheet.create({
+  formContainer: {
+    flex: 1,
+    gap: 10,
+  },
 
-//Compose Componets  
+  formItems: {
+    color: "grey",
 
-Form.InputText = InputText; 
+    fontSize: 16,
 
-Form.InputSelect= InputSelect; 
+    marginBottom: 5,
+  },
 
- 
+  itemLabel: {
+    color: "grey",
 
-//Styles  
+    fontSize: 16,
 
- 
+    marginBottom: 5,
+  },
 
-const styles = StyleSheet.create({ 
+  itemTextInput: {
+    height: 50,
 
-formContainer: { 
-flex:1,
-gap: 10, 
+    paddingLeft: 10,
 
-}, 
+    fontSize: 16,
 
- 
+    backgroundColor: "white",
 
-formItems: { 
+    borderRadius: 7,
 
-color: 'grey', 
+    borderWidth: 1,
 
-fontSize: 16, 
+    borderColor: "lightgray",
+  },
 
-marginBottom: 5, 
+  itemPickerStyle: {
+    height: 150,
 
-}, 
+    backgroundColor: "whitesmoke",
 
-itemLabel: { 
+    marginBottom: 20,
+  },
 
-color: 'grey', 
+  itemPickerPromptStyle: {
+    color: "gray",
+  },
+});
 
-fontSize: 16, 
-
-marginBottom: 5, 
-
-}, 
-
-itemTextInput: { 
-
-height: 50, 
-
-paddingLeft: 10, 
-
-fontSize: 16, 
-
-backgroundColor: 'white', 
-
-borderRadius: 7, 
-
-borderWidth: 1, 
-
-borderColor: 'lightgray', 
-
-}, 
-
-itemPickerStyle: { 
-
-height: 150, 
-
-backgroundColor: 'whitesmoke', 
-
-marginBottom: 20, 
-
-}, 
-
-itemPickerPromptStyle: { 
-
-color: 'gray' 
-
-}, 
-
-}); 
-
- 
-
-export default Form; 
-
- 
+export default Form;
