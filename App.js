@@ -9,11 +9,8 @@ const Stack = createNativeStackNavigator();
 
 export const App = () => {
   //Initialisation
-
   //State
-
   //Handlers
-
   //View
 
   return (

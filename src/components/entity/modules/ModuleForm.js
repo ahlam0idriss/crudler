@@ -21,7 +21,7 @@ const ModuleForm = ({ originalModule, onSubmit, onCancel }) => {
     "https://assets.codepen.io/2510825/courseImageMobileApplicationDevelopment.jpg";
 
   const yearsEndpoint = "https://softwarehub.uk/unibase/api/years";
-  const staffEndpoint = "http://softwarehub.uk/unibase/api/users/staff";
+  const staffEndpoint = "https://softwarehub.uk/unibase/api/users/staff";
 
   const levels = [
     { value: 3, label: "3 (Foundation)" },

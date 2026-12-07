@@ -12,7 +12,7 @@ const handlePress =() => {
 
 //View
 return (
- <Pressable onLongPress={handlePress} style={({pressed}) => [ style,pressed && pressedStyle]}>
+ <Pressable onPress={handlePress} style={({pressed}) => [ style,pressed && pressedStyle]}>
      {children }
     </Pressable>
    );

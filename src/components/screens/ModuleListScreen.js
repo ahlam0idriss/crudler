@@ -5,7 +5,7 @@ import Screen from "../layout/screen.js";
 import Icons from "../UI/Icons.js";
 import { Button, ButtonTray } from "../UI/Button.js";
 import ModuleList from "../entity/modules/ModuleList.js";
-import module from "expo/src/dom/webview/RNWebView.ts";
+
 
 const ModuleListScreen = ({ navigation }) => {
   //Initialisation

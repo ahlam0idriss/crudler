@@ -1,33 +1,22 @@
-import { StyleSheet, Text, View } from "react-native";
-import Selector from "./Selector";
+import { Vibration,Pressable, StyleSheet, Text, View } from "react-native";
 
 export const Button = ({ label, icon, onClick, styleLabel, styleButton }) => {
-  //Initialisation
-  //State
-  //Handelers
-  //View
-
+  const handelPress =()=> {
+    Vibration.vibrate(5);
+    onClick();
+  };
   return (
-    <Selector
-    onPress={onClick} 
-    style={[ styles.Button, styleButton]} 
-    pressedStyle= {styles.pressedButton}
+    <Pressable
+      onPress={handelPress}
+      style={({ pressed }) => [styles.Button, styleButton, pressed && styles.pressedButton]}
     >
       {icon ? icon : null}
-      <Text style={[styles.label, styleLabel]}>{label} </Text>
-    </Selector>
+      <Text style={[styles.label, styleLabel]}>{label}</Text>
+    </Pressable>
   );
 };
 
 export const ButtonTray = ({ children }) => {
-  //Initialisation
-
-  //State
-
-  //Handelers
-
-  //View
-
   return <View style={styles.buttonTray}>{children}</View>;
 };
 
@@ -49,14 +38,11 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     gap: 5,
   },
-
   label: {
     fontSize: 16,
   },
-  pressedButton:{
-    backgroundColor: 'azure',
+  pressedButton: {
+    backgroundColor: "azure",
     elevation: 5,
-  
   },
-
 });
